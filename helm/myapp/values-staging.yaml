@@ -1,0 +1,30 @@
+replicaCount: 2
+image:
+  tag: staging
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+configmap:
+  data:
+    APP_ENV: "staging"
+    LOG_LEVEL: "info"
+env:
+  VERSION: "1.0.0-staging"
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: staging.myapp.local
+      paths:
+        - path: /
+          pathType: Prefix
+postgresql:
+  enabled: true
+  primary:
+    persistence:
+      enabled: true
+      size: 10Gi

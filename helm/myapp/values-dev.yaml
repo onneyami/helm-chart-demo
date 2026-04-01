@@ -1,0 +1,23 @@
+replicaCount: 1
+image:
+  tag: dev
+resources:
+  limits:
+    cpu: 50m
+    memory: 64Mi
+  requests:
+    cpu: 25m
+    memory: 32Mi
+configmap:
+  data:
+    APP_ENV: "development"
+    LOG_LEVEL: "debug"
+env:
+  VERSION: "1.0.0-dev"
+postgresql:
+  enabled: true
+  primary:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
