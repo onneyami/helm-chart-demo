@@ -37,6 +37,14 @@ configmap:
     APP_ENV: "production"
     LOG_LEVEL: "info"
 
-# PostgreSQL dependency (будет добавлен позже)
+# PostgreSQL dependency 
 postgresql:
-  enabled: false
+  enabled: true
+  auth:
+    postgresPassword: "mysecretpassword"
+    database: myapp
+    username: myappuser
+    password: myapppassword
+  primary:
+    persistence:
+      enabled: false   # for test
