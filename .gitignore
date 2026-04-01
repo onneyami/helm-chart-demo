@@ -1,0 +1,11 @@
+helm/myapp/charts/
+helm/myapp/requirements.lock
+
+.kube/
+.kind/
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
